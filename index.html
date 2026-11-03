@@ -340,7 +340,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
       </div>
       <div>
         <h3>Nettsiden</h3>
-        <p>Siden bruker ingen informasjonskapsler (cookies) og ingen sporing. Vi teller hvor mange ganger siden blir vist per dag, uten å lagre IP-adresse eller noe annet som kan knyttes til deg. Den driftes av GitHub Pages, som registrerer IP-adresser i serverlogger. Skrifttypene hentes fra Google Fonts, som da får IP-adressen din.</p>
+        <p>Siden bruker ingen informasjonskapsler (cookies) og følger deg ikke fra gang til gang. Vi teller hvor mange ganger siden blir vist per dag, og noterer for hvert besøk tidspunkt, hvilken side du kom inn på, hvor du kom fra (for eksempel Facebook eller Google), om du bruker mobil eller PC, nettleser, skjermstørrelse og språk. Vi lagrer ikke IP-adresse eller noe annet som kan knyttes til deg. Den driftes av GitHub Pages, som registrerer IP-adresser i serverlogger. Skrifttypene hentes fra Google Fonts, som da får IP-adressen din.</p>
       </div>
       <div>
         <h3>Dine rettigheter</h3>
@@ -689,11 +689,19 @@ document.addEventListener("submit", async ev => {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-/* Besøksteller: sender ett anonymt signal per sidevisning til Apps Script, som teller opp per dag
-   i fanen «Besøk» i regnearket. Ingen informasjonskapsler, ingen IP-adresse, ingenting om den som besøker.
+/* Besøksteller: sender ett signal per sidevisning til Apps Script, som teller opp per dag i fanen «Besøk»
+   og skriver én rad per besøk i fanen «Besøkslogg»: hvilken side, hvor leseren kom fra, mobil/PC,
+   system, nettleser, skjermstørrelse og språk. Ingen informasjonskapsler, ingen IP-adresse.
    Egne besøk telles ikke etter at du én gang har åpnet siden med ?ikketell på slutten av adressen
    (?tell slår tellingen på igjen i den nettleseren). */
 (function(){
+  const q0 = new URLSearchParams(location.search);
+  const fraDeling = q0.has("deling");
+  let fraHost = q0.get("fra") || "";
+  if (fraDeling || q0.has("fra")) {          /* delingssidene sender med hvor leseren kom fra; ryddes bort fra adressen */
+    q0.delete("deling"); q0.delete("fra");
+    history.replaceState(null, "", location.pathname + (q0.toString() ? "?" + q0 : "") + location.hash);
+  }
   try {
     const q = new URLSearchParams(location.search);
     if (q.has("ikketell")) localStorage.setItem("valdresbok_ikketell", "1");
@@ -701,7 +709,29 @@ document.getElementById("year").textContent = new Date().getFullYear();
     if (localStorage.getItem("valdresbok_ikketell")) return;
   } catch (e) {}
   if (I_UTKAST || !FORLAG.pameldingUrl || !navigator.sendBeacon) return;
-  navigator.sendBeacon(FORLAG.pameldingUrl, new URLSearchParams({ type: "besok" }));
+  const ua = navigator.userAgent;
+  if (!fraDeling) { try { fraHost = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {} }
+  if (fraHost === location.hostname) fraHost = "";
+  const fra = /FBAN|FBAV|FB_IAB/.test(ua) ? "Facebook" : /Instagram/.test(ua) ? "Instagram"
+    : !fraHost ? "Direkte/ukjent"
+    : /(^|\.)(facebook|fb)\.com$|messenger\.com$/.test(fraHost) ? "Facebook"
+    : /(^|\.)instagram\.com$/.test(fraHost) ? "Instagram"
+    : /(^|\.)google\./.test(fraHost) ? "Google"
+    : /(^|\.)bing\.com$|duckduckgo\.com$|kvasir\.no$/.test(fraHost) ? "Søkemotor (" + fraHost + ")"
+    : fraHost;
+  const m = location.hash.match(/^#bok-(.+)$/);
+  const side = (m ? "Bok: " + decodeURIComponent(m[1]) : location.hash ? "Forsiden " + location.hash : "Forsiden")
+    + (fraDeling ? " (delingslenke)" : "");
+  const enhet = /iPad|Tablet/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "Nettbrett"
+    : /Mobi|iPhone|Android/.test(ua) ? "Mobil" : "PC";
+  const system = /iPhone|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "iOS"
+    : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Macintosh/.test(ua) ? "Mac"
+    : /CrOS/.test(ua) ? "ChromeOS" : /Linux/.test(ua) ? "Linux" : "Annet";
+  const nettleser = /FBAN|FBAV|FB_IAB/.test(ua) ? "Facebook-appen" : /Instagram/.test(ua) ? "Instagram-appen"
+    : /Edg\//.test(ua) ? "Edge" : /SamsungBrowser/.test(ua) ? "Samsung Internet" : /OPR\/|Opera/.test(ua) ? "Opera"
+    : /Firefox|FxiOS/.test(ua) ? "Firefox" : /Chrome|CriOS/.test(ua) ? "Chrome" : /Safari/.test(ua) ? "Safari" : "Annet";
+  navigator.sendBeacon(FORLAG.pameldingUrl, new URLSearchParams({ type: "besok", side, fra, enhet, system, nettleser,
+    skjerm: screen.width + "×" + screen.height, sprak: navigator.language || "" }));
 })();
 
 /* E-post: settes sammen her, så adressen ikke står hel i kildekoden */
