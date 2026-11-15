@@ -282,7 +282,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
       </div>
       <div>
         <h3>Bokhandlere</h3>
-        <p>Bokhandlere bestiller på ISBN. Polarnatt: <span class="isbn">978-82-8451-788-9</span>. Hytteforeningen som erklærte seg selvstendig: <span class="isbn">978-82-8451-684-4</span>. Spørsmål om partier eller arrangementer går til samme adresse.</p>
+        <p>Bokhandlere bestiller på ISBN. Polarnatt: <span class="isbn">978-82-8451-788-9</span>. Hytteforeningen som erklærte seg selvstendig: <span class="isbn">978-82-8451-684-4</span>. Spørsmål om partier går til samme adresse.</p>
       </div>
     </div>
   </section>
@@ -311,7 +311,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
     <div class="two">
       <div>
         <h3>E-post</h3>
-        <p>Bestillinger, spørsmål, arrangementer, partier til bokhandel eller ros: <a class="epost" href="#kontakt">post (krøllalfa) valdresbok.no</a>. Vi svarer som regel innen et par dager.</p>
+        <p>Bestillinger, spørsmål, partier til bokhandel eller ros: <a class="epost" href="#kontakt">post (krøllalfa) valdresbok.no</a>. Vi svarer som regel innen et par dager.</p>
       </div>
       <div>
         <h3>Post</h3>
@@ -340,7 +340,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
       </div>
       <div>
         <h3>Nettsiden</h3>
-        <p>Siden bruker ingen informasjonskapsler (cookies) og følger deg ikke fra gang til gang. Vi teller hvor mange ganger siden blir vist per dag, og noterer for hvert besøk tidspunkt, hvilken side du kom inn på, hvor du kom fra (for eksempel Facebook eller Google), om du bruker mobil eller PC, nettleser, skjermstørrelse og språk. Vi lagrer ikke IP-adresse eller noe annet som kan knyttes til deg. Den driftes av GitHub Pages, som registrerer IP-adresser i serverlogger. Skrifttypene hentes fra Google Fonts, som da får IP-adressen din.</p>
+        <p>Siden bruker ingen informasjonskapsler (cookies). Vi fører enkel besøksstatistikk, uten IP-adresse eller noe annet som kan knyttes til deg. Siden driftes av GitHub Pages, og skrifttypene hentes fra Google Fonts. Begge ser IP-adressen din når siden lastes.</p>
       </div>
       <div>
         <h3>Dine rettigheter</h3>
@@ -378,6 +378,8 @@ const FORLAG = {
   epostDomene: "valdresbok.no",
   sted: "Leira i Valdres",
   pris: "279 kr",
+  // Hovedbok under Nyheter. Står boka ikke som "ute", brukes nyeste utgitte bok.
+  hovedbok: "en-sekk-rug",
   // Google Sheets: nettapp-lenka fra Apps Script (…/exec). Påmeldingene havner som rader i regnearket.
   pameldingUrl: "https://script.google.com/macros/s/AKfycbz9ahAGfPOBZTlLRX7p4r-gabBF9WWFlnpizfWGjK6mLYLMy8z3XSiZFTdtyngBPne2/exec",
 };
@@ -578,7 +580,7 @@ function buyHTML(b){
 
 /* Forside: nyeste bok som er ute */
 (function(){
-  const b = BOKER.filter(x => x.status === "ute").slice(-1)[0];
+  const b = BOKER.find(x => x.id === FORLAG.hovedbok && x.status === "ute") || BOKER.filter(x => x.status === "ute").slice(-1)[0];
   const el = document.getElementById("nyeste");
   if (!b) { el.hidden = true; return; }
   if (temaAv(b)) el.classList.add(temaAv(b));
