@@ -282,7 +282,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
       </div>
       <div>
         <h3>Bokhandlere</h3>
-        <p>Bokhandlere bestiller på ISBN. Polarnatt: <span class="isbn">978-82-8451-788-9</span>. Hytteforeningen som erklærte seg selvstendig: <span class="isbn">978-82-8451-684-4</span>. Spørsmål om partier går til samme adresse.</p>
+        <p>Bokhandlere bestiller på ISBN.<span id="isbn-liste"></span> Spørsmål om partier går til samme adresse.</p>
       </div>
     </div>
   </section>
@@ -369,6 +369,7 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
    Lenker som er null vises ikke.
    serie: id fra SERIER. Bøker uten serie hører til «Folk som ikke gir seg».
    nr: bokens nummer i serien, vises over tittelen (brukes i Kai Tofte).
+   isbn: papirbok, isbnE: e-bok (vises når den er satt).
    ===================================================================== */
 const FORLAG = {
   navn: "Valdresbok.no",
@@ -578,6 +579,13 @@ function buyHTML(b){
     `<a class="btn primary" href="${esc(b.lenker[k])}" target="_blank" rel="noopener">${label}</a>`).join("");
 }
 
+/* ISBN: papir og e-bok */
+const isbnTekst = b => b.isbnE
+  ? `Papir ISBN <span class="isbn">${esc(b.isbn)}</span> · E-bok ISBN <span class="isbn">${esc(b.isbnE)}</span>`
+  : `Papir og e-bok · ISBN <span class="isbn">${esc(b.isbn)}</span>`;
+document.getElementById("isbn-liste").innerHTML = BOKER.filter(b => b.status === "ute").map(b =>
+  ` ${esc(fullTitle(b))}: <span class="isbn">${esc(b.isbn)}</span>${b.isbnE ? ` (e-bok <span class="isbn">${esc(b.isbnE)}</span>)` : ""}.`).join("");
+
 /* Forside: nyeste bok som er ute */
 (function(){
   const b = BOKER.find(x => x.id === FORLAG.hovedbok && x.status === "ute") || BOKER.filter(x => x.status === "ute").slice(-1)[0];
@@ -597,7 +605,7 @@ function buyHTML(b){
         ${b.sluttlinje?`<p><em>${esc(b.sluttlinje)}</em></p>`:""}
       </div>
       <div class="buy"><span class="price">${esc(FORLAG.pris)}</span>${buyHTML(b)}</div>
-      <p class="meta">Papir og e-bok · ISBN ${esc(b.isbn)} · ${esc(FORLAG.navn)}</p>
+      <p class="meta">${isbnTekst(b)} · ${esc(FORLAG.navn)}</p>
       <p class="next">Neste bok er allerede skrevet. <a href="#kommer">Se hva som kommer.</a></p>
     </div>`;
 })();
