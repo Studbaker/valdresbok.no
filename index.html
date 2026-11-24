@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Valdresbok.no – romaner av Erik Eggum</title>
-<meta name="description" content="Polarnatt, Hytteforeningen som erklærte seg selvstendig og flere romaner av Erik Eggum. Humor fra Valdres og spenning fra nordområdene. Kjøp hos Ark og Norli.">
+<meta name="description" content="Én sekk rug, Polarnatt, Midnattssol, Hytteforeningen som erklærte seg selvstendig og flere romaner av Erik Eggum. Humor fra Valdres og spenning fra nordområdene. Kjøp hos Ark og Norli.">
 <link rel="canonical" href="https://valdresbok.no/">
 <!-- Delingskort for Facebook, Messenger, SMS osv. Disse leser ikke JavaScript, så teksten står her fast.
      Bytt tittel, tekst og bilde når en ny bok blir hovedbok. Bildet er 1200 × 630 px (img/<id>-deling.jpg). -->
@@ -12,13 +12,13 @@
 <meta property="og:site_name" content="Valdresbok.no">
 <meta property="og:locale" content="nb_NO">
 <meta property="og:url" content="https://valdresbok.no/">
-<meta property="og:title" content="Polarnatt">
-<meta property="og:description" content="Svalbard. Ingen sol før februar. Og russere har allerede gått i land. Kai Tofte, bok 1. Ny roman av Erik Eggum, 279 kr hos Ark og Norli.">
-<meta property="og:image" content="https://valdresbok.no/img/polarnatt-deling.jpg">
+<meta property="og:title" content="Én sekk rug">
+<meta property="og:description" content="Uenige siden 1740. Nå med felles rådhus. Ny roman fra Valdres av Erik Eggum, 279 kr hos Ark og Norli.">
+<meta property="og:image" content="https://valdresbok.no/img/en-sekk-rug-deling.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Omslaget til Polarnatt">
-<meta property="book:isbn" content="9788284517889">
+<meta property="og:image:alt" content="Omslaget til Én sekk rug">
+<meta property="book:isbn" content="9788284517940">
 <meta property="book:author" content="Erik Eggum">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1a3a">
@@ -413,6 +413,7 @@ const BOKER = [
     status: "ute",
     utgitt: "Oktober 2026",
     isbn: "978-82-8451-715-5",
+    isbnE: "978-82-8451-508-3",
     omslag: "img/hytteforeningen.jpg",
     hook: "En pensjonert bankdirektør holder tilbake en brøyteregning på 4 380 kroner, og brøytemannen slutter å brøyte.",
     tekst: [
@@ -422,8 +423,8 @@ const BOKER = [
     sluttlinje: "En lun komedie om stolthet, og om hvor langt voksne mennesker går for å slippe å ta en telefon.",
     lenker: {
       bod:      null,                                              // BoD selger ikke direkte til lesere
-      ark:      "https://www.ark.no/search?text=9788284517155",
-      norli:    "https://www.norli.no/search?query=9788284517155",
+      ark:      "https://www.ark.no/produkt/hytteforeningen-som-erklaerte-seg-selvstendig-9788284517155",
+      norli:    "https://www.norli.no/boker/skjonnlitteratur/romaner/hytteforeningen-som-erklaerte-seg-selvstendig-9788284517155",
       adlibris: null,                                              // Adlibris har lagt ned i Norge
       lydbok:   null,                                              // TODO: lenke til lydboka
     },
@@ -433,9 +434,19 @@ const BOKER = [
     tittel: "Én sekk rug",
     undertittel: "Kommunene som ikke ville slå seg sammen, men måtte likevel",
     humorlinje: "Uenige siden 1740. Nå med felles rådhus.",
-    status: "kommer",
-    lanseres: "Desember 2026",
+    status: "ute",
+    utgitt: "November 2026",
+    isbn: "978-82-8451-794-0",
     omslag: "img/en-sekk-rug.jpg",
+    hook: "Nord-Aurdal og Sør-Aurdal har vært uvenner siden uåret 1740, da kongen sendte én sekk rug til hele prestegjeldet.",
+    tekst: [
+      "Begge bygdene vet at den ble stjålet av de andre. I mars 2027 får ordførerne beskjed om at kommunene skal slås sammen, og det eneste stedet de går med på å møtes, er kjøkkenet til en lærerinne på nittisju, der kommunegrensa går tvers over gulvet.",
+    ],
+    lenker: {
+      ark:      "https://www.ark.no/produkt/en-sekk-rug-9788284517940",
+      norli:    "https://www.norli.no/boker/skjonnlitteratur/romaner/en-sekk-rug-9788284517940",
+      lydbok:   null,
+    },
     kort: "Nord-Aurdal og Sør-Aurdal har vært uvenner siden uåret 1740, da kongen sendte én sekk rug til hele prestegjeldet. Begge bygdene vet at den ble stjålet av de andre. I mars 2027 får ordførerne beskjed om at kommunene skal slås sammen, og det eneste stedet de går med på å møtes, er kjøkkenet til en lærerinne på nittisju, der kommunegrensa går tvers over gulvet.",
   },
   {
@@ -484,8 +495,8 @@ const BOKER = [
       "Samtidig lekker noen i Oslo. Hver beskjed regjeringen sender, er kjent i Moskva før den er framme.",
     ],
     lenker: {
-      ark:      "https://www.ark.no/search?text=9788284517889",
-      norli:    "https://www.norli.no/search?query=9788284517889",
+      ark:      "https://www.ark.no/produkt/polarnatt-9788284517889",
+      norli:    "https://www.norli.no/boker/skjonnlitteratur/krimboker/polarnatt-9788284517889",
       lydbok:   null,
     },
     kort: "Desember på Svalbard. Sola er borte, og en morgen er Barentsburg tatt av russiske menn uten flagg og uten uniform. Moskva sier at det ikke er dem. Oslo kan ikke svare med våpen uten å starte en krig. Kai Tofte blir fløyet nordover med dronene sine for å se det ingen andre kan se i mørket, og må samarbeide med Ingrid Sandvik i E-tjenesten, kvinnen som en gang avfeide bildene hans. Samtidig lekker noen i Oslo. Hver beskjed regjeringen sender, er kjent i Moskva før den er framme.",
@@ -496,9 +507,20 @@ const BOKER = [
     nr: 2,
     tittel: "Midnattssol",
     undertittel: "Kirkenes. Tre uker uten mørke. Ingen steder å gjemme seg.",
-    status: "kommer",
-    lanseres: "Desember 2026",
+    status: "ute",
+    utgitt: "November 2026",
+    isbn: "978-82-8451-789-6",
     omslag: "img/midnattssol.jpg",
+    hook: "Juni i Sør-Varanger, og sola går aldri ned.",
+    tekst: [
+      "Kraftlinjene langs grensa mot Russland blir sabotert, én etter én, og en russisk offiser vil hoppe av over Jakobselva. Kai blir leid inn for å fly linjene med drone, med datteren Ella på sommerferie hos seg. Snart er han selv den politiet ser på.",
+      "I lyse netter der ingenting kan gjemmes, må han finne ut hvem som vil ha Øst-Finnmark mørklagt, før avhopperen blir det neste målet.",
+    ],
+    lenker: {
+      ark:      "https://www.ark.no/produkt/midnattssol-9788284517896",
+      norli:    "https://www.norli.no/boker/skjonnlitteratur/krimboker/midnattssol-9788284517896",
+      lydbok:   null,
+    },
     kort: "Juni i Sør-Varanger, og sola går aldri ned. Kraftlinjene langs grensa mot Russland blir sabotert, én etter én, og en russisk offiser vil hoppe av over Jakobselva. Kai blir leid inn for å fly linjene med drone, med datteren Ella på sommerferie hos seg. Snart er han selv den politiet ser på. I lyse netter der ingenting kan gjemmes, må han finne ut hvem som vil ha Øst-Finnmark mørklagt, før avhopperen blir det neste målet.",
   },
   {
