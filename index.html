@@ -403,7 +403,7 @@ dialog#kurv::backdrop{background:rgba(4,10,26,.88);backdrop-filter:blur(3px)}
       -->
       <div>
         <h3>Bestilling her på siden</h3>
-        <p>Når du kjøper en bok her, tar Stripe imot betalingen. Stripe sender oss navn, leveringsadresse, e-post og telefonnummer, som vi bruker til å sende boka og svare på spørsmål. Kortnummeret ser vi aldri. Opplysninger som inngår i regnskapet, oppbevares så lenge bokføringsloven krever, i dag fem år.</p>
+        <p>Når du kjøper en bok her, tar Stripe imot betalingen. Stripe sender oss navn, leveringsadresse, e-post og telefonnummer, som vi bruker til å sende boka og svare på spørsmål. Kortnummeret ser vi aldri. Krysser du av for beskjed om nye bøker i handlekurven, lagrer vi e-postadressen og valget sammen med påmeldingene, og bruker den bare til å si fra når en ny bok kommer, til du melder deg av (samtykke, personvernforordningen art. 6 nr. 1 a). Opplysninger som inngår i regnskapet, oppbevares så lenge bokføringsloven krever, i dag fem år.</p>
       </div>
       <div>
         <h3>Nettsiden</h3>
@@ -847,7 +847,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
   const dlg = document.getElementById("kurv"), inner = document.getElementById("kurv-inner");
   const knapp = document.getElementById("kurv-knapp"), antEl = document.getElementById("kurv-ant");
 
-  let kurv = {};
+  let kurv = {}, nyheter = false;   /* nyheter: kundens eget kryss, aldri forhåndsvalgt */
   try { kurv = JSON.parse(localStorage.getItem(NOKKEL) || "{}") || {}; } catch (e) {}
   /* Rydd bort bøker som ikke lenger selges her */
   for (const id in kurv) { const b = BOKER.find(x => x.id === id); if (!b || !iButikk(b) || !(kurv[id] > 0)) delete kurv[id]; }
@@ -893,6 +893,8 @@ document.getElementById("year").textContent = new Date().getFullYear();
       </div>
       ${n >= MAKS ? `<p class="small">Vil du ha flere enn ${MAKS} bøker, send en e-post til ${esc(epost())}, så ordner vi frakten.</p>` : ""}
       <p class="small">Bøker har ikke moms. Du betaler med kort eller Vipps hos Stripe. Bøkene sendes fra Leira innen tre virkedager. <a href="#vilkar" data-kurv-lukk>Kjøpsvilkår</a>.</p>
+      <div class="signup"><label class="check"><input type="checkbox" data-nyheter${nyheter ? " checked" : ""}> Gi meg beskjed på e-post når nye bøker fra Valdresbok.no kommer</label>
+        <p class="privacy">Frivillig. Bare lanseringer, ikke nyhetsbrev. Du kan melde deg av når som helst. <a href="#personvern" data-kurv-lukk>Les om personvern</a>.</p></div>
       <div class="kurv-handling">
         <button class="btn primary" type="button" data-kasse>Til kassen</button>
         <button class="btn" type="button" data-kurv-lukk>Handle mer</button>
@@ -922,7 +924,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     tegn({ tekst: "Åpner kassen …" });
     try {
       const svar = await fetch(FORLAG.pameldingUrl, { method: "POST",
-        body: new URLSearchParams({ type: "kasse", kurv: JSON.stringify(linjer) }) });
+        body: new URLSearchParams({ type: "kasse", kurv: JSON.stringify(linjer), nyheter: nyheter ? "ja" : "nei" }) });
       const data = await svar.json();
       if (!data.url || !/^https:\/\/checkout\.stripe\.com\//.test(data.url)) throw new Error(data.feil || "ingen adresse");
       location.href = data.url;
@@ -931,6 +933,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     }
   }
 
+  dlg.addEventListener("change", e => { if (e.target.matches("[data-nyheter]")) nyheter = e.target.checked; });
   document.addEventListener("click", e => {
     const t = e.target;
     const legge = t.closest("[data-kurv]"); if (legge) { legg(legge.dataset.kurv); return; }
