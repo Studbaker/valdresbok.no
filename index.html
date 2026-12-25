@@ -364,7 +364,7 @@ dialog#kurv::backdrop{background:rgba(4,10,26,.88);backdrop-filter:blur(3px)}
       </div>
       <div>
         <h3>Pris og betaling</h3>
-        <p>Prisene står i norske kroner. Bøker har ikke merverdiavgift. Frakten avhenger av hvor mange bøker du kjøper, og står i handlekurven før du betaler. Du betaler med kort eller Vipps i Stripes kasse, og beløpet trekkes når du bekrefter kjøpet.</p>
+        <p>Prisene står i norske kroner. Bøker har ikke merverdiavgift. Frakten er 65 kr per bestilling, uansett hvor mange bøker du kjøper, og står i handlekurven før du betaler. Du betaler med kort eller Vipps i Stripes kasse, og beløpet trekkes når du bekrefter kjøpet.</p>
       </div>
       <div>
         <h3>Levering</h3>
@@ -462,7 +462,7 @@ const FORLAG = {
     prisKr: 279,
     emballasjeMm: 1.5,  // tynn bokkonvolutt i papp
     maksAntall: 8,
-    frakt: [[20, 1, 49, "Stort brev"], [999, 8, 78, "Norgespakke liten"]],  // Erik 25. des: pakke i stedet for ekstra stort brev
+    frakt: [[999, 8, 65, "Posten"]],  // Erik 26. des: fast 65 kr i frakt, uansett bok og antall
   },
   pameldingUrl: "https://script.google.com/macros/s/AKfycbz9ahAGfPOBZTlLRX7p4r-gabBF9WWFlnpizfWGjK6mLYLMy8z3XSiZFTdtyngBPne2/exec",
 };
@@ -890,7 +890,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
         </li>`; }).join("")}</ul>
       <div class="kurv-sum">
         <span>${n} ${n === 1 ? "bok" : "bøker"}</span><span>${kr(sum)}</span>
-        <span>Frakt${f ? ` <span class="dim">(${esc(f[3])}${f[2] ? ", Posten" : ""})</span>` : ""}</span><span>${f ? kr(f[2]) : "–"}</span>
+        <span>Frakt${f ? ` <span class="dim">(${esc(f[3])})</span>` : ""}</span><span>${f ? kr(f[2]) : "–"}</span>
         <span class="tot">Å betale</span><span class="tot">${f ? kr(sum + f[2]) : "–"}</span>
       </div>
       ${n >= MAKS ? `<p class="small">Vil du ha flere enn ${MAKS} bøker, send en e-post til ${esc(epost())}, så ordner vi frakten.</p>` : ""}
