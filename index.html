@@ -943,11 +943,13 @@ document.getElementById("year").textContent = new Date().getFullYear();
     try {
       const svar = await fetch(FORLAG.pameldingUrl, { method: "POST",
         body: new URLSearchParams({ type: "kasse", kurv: JSON.stringify(linjer), nyheter: nyheter ? "ja" : "nei" }) });
-      const data = await svar.json();
+      const raa = await svar.text();
+      let data; try { data = JSON.parse(raa); } catch (x) { throw new Error("svaret var ikke JSON: " + raa.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 160)); }
       if (!data.url || !/^https:\/\/checkout\.stripe\.com\//.test(data.url)) throw new Error(data.feil || "ingen adresse");
       location.href = data.url;
     } catch (e) {
-      tegn({ tekst: "Kassen svarer ikke akkurat nå. Prøv igjen om litt, eller send bestillingen på e-post til " + epost() + ".", cls: "err" });
+      tegn({ tekst: "Kassen svarer ikke akkurat nå. Prøv igjen om litt, eller send bestillingen på e-post til " + epost() + "."
+        + (BUTIKK_TEST ? " [Test: " + (e && e.message || e) + "]" : ""), cls: "err" });
     }
   }
 
