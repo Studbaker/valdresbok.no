@@ -453,11 +453,16 @@ const FORLAG = {
   // Google Sheets: nettapp-lenka fra Apps Script (…/exec). Påmeldingene havner som rader i regnearket.
   /* Nettbutikk: «Legg i handlekurv» på alle bøker som er ute (sett direktesalg: false på en bok for å ta den ut).
      Kassen ligger i det samme Apps Script-et som påmeldingene; der står også prisene og frakten som faktisk blir trukket.
-     pa: false skjuler hele butikken. Frakt: [opptil antall bøker, kroner, navn]. Flere bøker enn siste trinn: ta kontakt. */
+     pa: false skjuler hele butikken.
+     Frakten regnes ut fra tykkelsen: summen av bøkenes tykkelse (tykkelse i BOKER, softcover, mm) pluss emballasje.
+     Frakt: [maks tykkelse i mm, maks antall bøker, kroner, navn]. Første trinn som passer, brukes.
+     maksAntall: flere bøker enn dette: ta kontakt på e-post. */
   butikk: {
     pa: true,
     prisKr: 279,
-    frakt: [[1, 49, "Stort brev"], [3, 73, "Ekstra stort brev"], [8, 78, "Norgespakke liten"]],
+    emballasjeMm: 1.5,  // tynn bokkonvolutt i papp
+    maksAntall: 8,
+    frakt: [[20, 1, 49, "Stort brev"], [999, 8, 78, "Norgespakke liten"]],  // Erik 25. des: pakke i stedet for ekstra stort brev
   },
   pameldingUrl: "https://script.google.com/macros/s/AKfycbz9ahAGfPOBZTlLRX7p4r-gabBF9WWFlnpizfWGjK6mLYLMy8z3XSiZFTdtyngBPne2/exec",
 };
@@ -483,6 +488,7 @@ const SERIER = [
 const BOKER = [
   {
     id: "hytteforeningen",
+    tykkelse: 16.7,
     tittel: "Hytteforeningen",
     mellom: "som erklærte seg",
     tittel2: "selvstendig",
@@ -508,6 +514,7 @@ const BOKER = [
   },
   {
     id: "en-sekk-rug",
+    tykkelse: 15.3,
     tittel: "Én sekk rug",
     undertittel: "Kommunene som ikke ville slå seg sammen, men måtte likevel",
     humorlinje: "Uenige siden 1740. Nå med felles rådhus.",
@@ -528,6 +535,7 @@ const BOKER = [
   },
   {
     id: "stemmen-sa-snu",
+    tykkelse: 18.2,
     tittel: "Stemmen sa snu",
     undertittel: "Om seks geiter til leie, en pensjonatvertinne og grensene ingen kunne se",
     humorlinje: "Fem toner bak øret, og verden har fått en kant.",
@@ -550,6 +558,7 @@ const BOKER = [
   },
   {
     id: "birkebeiner",
+    tykkelse: 15.6,
     tittel: "Mannen som ble borte i Birkebeinerrennet i 1958 og kom i mål i 2027",
     humorlinje: "«Det har vært en lang tur. Man går seg litt bort i uvær.»",
     status: "kommer",
@@ -568,6 +577,7 @@ const BOKER = [
   },
   {
     id: "polarnatt",
+    tykkelse: 24,  // anslått, over 2 cm: sett inn målt tykkelse
     serie: "kai-tofte",
     nr: 1,
     tittel: "Polarnatt",
@@ -592,6 +602,7 @@ const BOKER = [
   },
   {
     id: "midnattssol",
+    tykkelse: 24,  // anslått, over 2 cm: sett inn målt tykkelse
     serie: "kai-tofte",
     nr: 2,
     tittel: "Midnattssol",
@@ -614,6 +625,7 @@ const BOKER = [
   },
   {
     id: "snoskred",
+    tykkelse: 24,  // anslått
     serie: "kai-tofte",
     nr: 3,
     tittel: "Snøskred",
@@ -626,6 +638,7 @@ const BOKER = [
   /* status "skjult" = ligger klar, vises ikke på siden ennå */
   {
     id: "elefanten",
+    tykkelse: 17.6,
     tittel: "Mannen som arvet en elefant",
     humorlinje: "Onkelen var ukjent. Elefanten var det ikke, etter en uke.",
     status: "skjult",
@@ -635,6 +648,7 @@ const BOKER = [
   },
   {
     id: "fisken-veit",
+    tykkelse: 16.9,
     tittel: "Fisken veit",
     undertittel: "Mannen som ikke ville si hvor fisken lå",
     humorlinje: "Rakfisk modnes i ro. Det gjør ikke en bygd.",
@@ -828,7 +842,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
   const B = FORLAG.butikk;
   if (!B?.pa) return;
   const NOKKEL = "valdresbok_kurv";
-  const MAKS = B.frakt[B.frakt.length - 1][0];
+  const MAKS = B.maksAntall;
   const kr = n => n.toLocaleString("nb-NO") + " kr";
   const dlg = document.getElementById("kurv"), inner = document.getElementById("kurv-inner");
   const knapp = document.getElementById("kurv-knapp"), antEl = document.getElementById("kurv-ant");
@@ -839,7 +853,9 @@ document.getElementById("year").textContent = new Date().getFullYear();
   for (const id in kurv) { const b = BOKER.find(x => x.id === id); if (!b || !iButikk(b) || !(kurv[id] > 0)) delete kurv[id]; }
   const lagre = () => { try { localStorage.setItem(NOKKEL, JSON.stringify(kurv)); } catch (e) {} };
   const totaltAntall = () => Object.values(kurv).reduce((a, n) => a + n, 0);
-  const fraktFor = n => B.frakt.find(f => n <= f[0]);
+  /* Frakt etter samlet tykkelse og antall. Ukjent tykkelse regnes som 25 mm, så den aldri havner i for billig trinn. */
+  const tykkelse = () => Object.entries(kurv).reduce((a, [id, n]) => a + n * (BOKER.find(x => x.id === id)?.tykkelse || 25), 0);
+  const fraktFor = n => { const mm = tykkelse() + B.emballasjeMm; return B.frakt.find(f => mm <= f[0] && n <= f[1]); };
 
   function oppdaterKnapp(dunk){
     const n = totaltAntall();
@@ -853,7 +869,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     const ider = Object.keys(kurv);
     const n = totaltAntall();
     const sum = n * B.prisKr;
-    const f = fraktFor(n);
+    const f = n ? fraktFor(n) : null;
     inner.innerHTML = `
       <button class="lys-close" type="button" aria-label="Lukk" data-kurv-lukk>×</button>
       <h2>Handlekurv</h2>
@@ -872,8 +888,8 @@ document.getElementById("year").textContent = new Date().getFullYear();
         </li>`; }).join("")}</ul>
       <div class="kurv-sum">
         <span>${n} ${n === 1 ? "bok" : "bøker"}</span><span>${kr(sum)}</span>
-        <span>Frakt${f ? ` <span class="dim">(${esc(f[2])}, Posten)</span>` : ""}</span><span>${f ? kr(f[1]) : "–"}</span>
-        <span class="tot">Å betale</span><span class="tot">${f ? kr(sum + f[1]) : "–"}</span>
+        <span>Frakt${f ? ` <span class="dim">(${esc(f[3])}, Posten)</span>` : ""}</span><span>${f ? kr(f[2]) : "–"}</span>
+        <span class="tot">Å betale</span><span class="tot">${f ? kr(sum + f[2]) : "–"}</span>
       </div>
       ${n >= MAKS ? `<p class="small">Vil du ha flere enn ${MAKS} bøker, send en e-post til ${esc(epost())}, så ordner vi frakten.</p>` : ""}
       <p class="small">Bøker har ikke moms. Du betaler med kort eller Vipps hos Stripe. Bøkene sendes fra Leira innen tre virkedager. <a href="#vilkar" data-kurv-lukk>Kjøpsvilkår</a>.</p>
