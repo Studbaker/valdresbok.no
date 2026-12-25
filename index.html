@@ -220,6 +220,35 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .lys-inner.ae{background:var(--polar)}
 @media (max-width:720px){ .panel{padding:22px 16px} }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Nettbutikk: handlekurv-knapp nederst i hjørnet, kurven i et eget vindu */
+.kurv-knapp{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:8px;font:600 .95rem var(--body);padding:12px 18px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .2s}
+.kurv-knapp:hover,.kurv-knapp:focus-visible{background:#f2c35a;outline:none}
+.kurv-knapp .ant{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--accent-ink);color:var(--accent);font-size:.82rem;font-variant-numeric:tabular-nums}
+.kurv-knapp.dunk{transform:scale(1.08)}
+.btn.kurv-legg{cursor:pointer}
+.btn.kurv-legg.lagt{background:var(--card);color:var(--cream);border-color:var(--accent)}
+dialog#kurv{border:0;padding:0;background:transparent;width:min(96vw,620px);max-width:none;color:var(--cream)}
+dialog#kurv::backdrop{background:rgba(4,10,26,.88);backdrop-filter:blur(3px)}
+.kurv-inner{background:var(--sky);border:1px solid var(--line);border-radius:8px;padding:28px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6);display:grid;gap:18px}
+.kurv-inner h2{font-size:clamp(1.4rem,3vw,1.8rem)}
+.kurv-linjer{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.kurv-linje{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.kurv-linje img{width:48px;aspect-ratio:135/215;object-fit:cover;border-radius:2px;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.kurv-linje .t{font-weight:600;line-height:1.3}
+.kurv-linje .s{font-size:.85rem;color:var(--cream-dim)}
+.kurv-linje .fjern{background:none;border:0;padding:0;margin-top:4px;font:inherit;font-size:.82rem;color:var(--cream-dim);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.antall{display:flex;align-items:center;gap:6px}
+.antall button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--cream);font:inherit;font-size:1.1rem;line-height:1;cursor:pointer}
+.antall button:hover,.antall button:focus-visible{background:rgba(255,246,229,.14);outline:none}
+.antall button:disabled{opacity:.35;cursor:default}
+.antall output{min-width:2ch;text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+.kurv-sum{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-variant-numeric:tabular-nums}
+.kurv-sum .tot{font-family:var(--display);font-size:1.25rem;padding-top:8px;border-top:1px solid var(--line);margin-top:4px}
+.kurv-sum .dim{color:var(--cream-dim);font-size:.9rem}
+.kurv-tom{font-style:italic;color:var(--cream-dim)}
+.kurv-handling{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kurv-handling .btn{font-size:1rem;padding:12px 20px;cursor:pointer}
+@media (max-width:720px){ .kurv-inner{padding:20px;padding-top:52px} .kurv-linje{grid-template-columns:40px minmax(0,1fr)} .kurv-linje img{width:40px} .kurv-linje .antall{grid-column:2} }
 /* Mobil: menyen på én linje som kan sveipes sidelengs, så den faste toppen tar mindre plass */
 @media (max-width:720px){
   nav{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:0 18px;padding-bottom:6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
@@ -325,6 +354,33 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
     </div>
   </section>
 
+  <section id="vilkar" class="legal">
+    <h2>Kjøpsvilkår</h2>
+    <p class="lead">Gjelder bøker du kjøper her på valdresbok.no. Kjøper du hos Ark, Norli eller en annen bokhandel, gjelder deres vilkår.</p>
+    <div class="legal-grid">
+      <div>
+        <h3>Selger</h3>
+        <p>Eggum AS, org.nr. 991&nbsp;554&nbsp;750, Garlivegen 311, 2920 Leira i Valdres. E-post: <a class="epost" href="#kontakt">post (krøllalfa) valdresbok.no</a>.</p>
+      </div>
+      <div>
+        <h3>Pris og betaling</h3>
+        <p>Prisene står i norske kroner. Bøker har ikke merverdiavgift. Frakten avhenger av hvor mange bøker du kjøper, og står i handlekurven før du betaler. Du betaler med kort eller Vipps i Stripes kasse, og beløpet trekkes når du bekrefter kjøpet.</p>
+      </div>
+      <div>
+        <h3>Levering</h3>
+        <p id="vilkar-levering">Bøkene sendes med Posten fra Leira innen tre virkedager, til adresser i Norge. Du får kvittering på e-post når betalingen er gjennomført.</p>
+      </div>
+      <div>
+        <h3>Angrerett</h3>
+        <p>Du har 14 dagers angrerett fra du mottar boka (angrerettloven). Gi beskjed på e-post og send boka tilbake i samme stand. Du betaler returporto. Vi betaler tilbake hele kjøpesummen, også frakten ut, innen 14 dager etter at vi har fått beskjed.</p>
+      </div>
+      <div>
+        <h3>Feil og skader</h3>
+        <p>Er boka skadet eller trykket feil, sender vi en ny uten kostnad for deg. Du har reklamasjonsrett etter forbrukerkjøpsloven. Blir vi ikke enige, kan du klage til <a href="https://www.forbrukertilsynet.no" target="_blank" rel="noopener">Forbrukertilsynet</a>.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="personvern" class="legal">
     <h2>Personvern</h2>
     <p class="lead">Kort og ærlig om hva som skjer med opplysningene dine.</p>
@@ -346,8 +402,12 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
       </div>
       -->
       <div>
+        <h3>Bestilling her på siden</h3>
+        <p>Når du kjøper en bok her, tar Stripe imot betalingen. Stripe sender oss navn, leveringsadresse, e-post og telefonnummer, som vi bruker til å sende boka og svare på spørsmål. Kortnummeret ser vi aldri. Opplysninger som inngår i regnskapet, oppbevares så lenge bokføringsloven krever, i dag fem år.</p>
+      </div>
+      <div>
         <h3>Nettsiden</h3>
-        <p>Siden bruker ingen informasjonskapsler (cookies). Vi fører enkel besøksstatistikk, uten IP-adresse eller noe annet som kan knyttes til deg. Siden driftes av GitHub Pages, og skrifttypene hentes fra Google Fonts. Begge ser IP-adressen din når siden lastes.</p>
+        <p>Siden bruker ingen informasjonskapsler (cookies). Handlekurven huskes i nettleseren din og sendes ikke noe sted før du går til kassen. Vi fører enkel besøksstatistikk, uten IP-adresse eller noe annet som kan knyttes til deg. Siden driftes av GitHub Pages, og skrifttypene hentes fra Google Fonts. Begge ser IP-adressen din når siden lastes.</p>
       </div>
       <div>
         <h3>Dine rettigheter</h3>
@@ -358,10 +418,12 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 </main>
 
 <dialog id="lys" aria-label="Bokomslag"><div class="lys-inner" id="lys-inner"></div></dialog>
+<dialog id="kurv" aria-label="Handlekurv"><div class="kurv-inner" id="kurv-inner"></div></dialog>
+<button class="kurv-knapp" id="kurv-knapp" type="button" hidden aria-haspopup="dialog">Handlekurv <span class="ant" id="kurv-ant">0</span></button>
 
 <footer>
   <div class="footer-logo"><img src="img/logo.svg" alt="Valdresbok Forlag" width="190" height="149" loading="lazy"></div>
-  <span><a class="epost" href="#kontakt">post (krøllalfa) valdresbok.no</a> · <a href="https://www.facebook.com/ValdresBok" target="_blank" rel="noopener">Facebook</a> · <a href="#personvern">Personvern</a></span>
+  <span><a class="epost" href="#kontakt">post (krøllalfa) valdresbok.no</a> · <a href="https://www.facebook.com/ValdresBok" target="_blank" rel="noopener">Facebook</a> · <a href="#vilkar">Kjøpsvilkår</a> · <a href="#personvern">Personvern</a></span>
   <span>Valdresbok.no er et merke under Eggum AS · Org.nr. 991&nbsp;554&nbsp;750 · Garlivegen 311, 2920 Leira i Valdres · © <span id="year"></span></span>
 </footer>
 </div>
@@ -389,6 +451,14 @@ const FORLAG = {
   // Hovedbok under Nyheter. Står boka ikke som "ute", brukes nyeste utgitte bok.
   hovedbok: "stemmen-sa-snu",
   // Google Sheets: nettapp-lenka fra Apps Script (…/exec). Påmeldingene havner som rader i regnearket.
+  /* Nettbutikk: «Legg i handlekurv» på alle bøker som er ute (sett direktesalg: false på en bok for å ta den ut).
+     Kassen ligger i det samme Apps Script-et som påmeldingene; der står også prisene og frakten som faktisk blir trukket.
+     pa: false skjuler hele butikken. Frakt: [opptil antall bøker, kroner, navn]. Flere bøker enn siste trinn: ta kontakt. */
+  butikk: {
+    pa: true,
+    prisKr: 279,
+    frakt: [[1, 49, "Stort brev"], [3, 73, "Ekstra stort brev"], [8, 78, "Norgespakke liten"]],
+  },
   pameldingUrl: "https://script.google.com/macros/s/AKfycbz9ahAGfPOBZTlLRX7p4r-gabBF9WWFlnpizfWGjK6mLYLMy8z3XSiZFTdtyngBPne2/exec",
 };
 
@@ -614,10 +684,15 @@ function titleHTML(b){
   if (b.mellom) return `${esc(b.tittel)}<span class="mid">${esc(b.mellom)}</span>${esc(b.tittel2)}`;
   return esc(b.tittel);
 }
+/* Nettbutikk: knappen ved prisen. Bare bøker som er ute og ikke har direktesalg: false. */
+const iButikk = b => FORLAG.butikk?.pa && b.status === "ute" && b.direktesalg !== false;
+function kurvKnappHTML(b){
+  return iButikk(b) ? `<button class="btn primary kurv-legg" type="button" data-kurv="${esc(b.id)}">Legg i handlekurv</button>` : "";
+}
 const SHOPS = [["bod","BoD"],["ark","Ark"],["norli","Norli"],["adlibris","Adlibris"],["lydbok","Lydbok"]];
 /* Alle kjøpsknapper er gule */
 function buyHTML(b){
-  return SHOPS.filter(([k]) => b.lenker && b.lenker[k]).map(([k,label],i) =>
+  return kurvKnappHTML(b) + SHOPS.filter(([k]) => b.lenker && b.lenker[k]).map(([k,label],i) =>
     `<a class="btn primary" href="${esc(b.lenker[k])}" target="_blank" rel="noopener">${label}</a>`).join("");
 }
 
@@ -740,6 +815,144 @@ document.addEventListener("submit", async ev => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* =====================================================================
+   NETTBUTIKK – handlekurv og kasse
+   Kurven ligger i nettleseren (localStorage, ingen informasjonskapsler).
+   «Til kassen» sender bare bok-id og antall til Apps Script, som regner ut prisen selv,
+   oppretter en betaling hos Stripe og svarer med adressen til Stripes kasse (kort og Vipps).
+   Etter betaling kommer kunden tilbake til ?kjopt=<id>, kurven tømmes og Apps Script skriver
+   bestillingen i fanen «Bestillinger». Stripe er fasiten: alle betalinger står i Stripe-oversikten.
+   ===================================================================== */
+(function(){
+  const B = FORLAG.butikk;
+  if (!B?.pa) return;
+  const NOKKEL = "valdresbok_kurv";
+  const MAKS = B.frakt[B.frakt.length - 1][0];
+  const kr = n => n.toLocaleString("nb-NO") + " kr";
+  const dlg = document.getElementById("kurv"), inner = document.getElementById("kurv-inner");
+  const knapp = document.getElementById("kurv-knapp"), antEl = document.getElementById("kurv-ant");
+
+  let kurv = {};
+  try { kurv = JSON.parse(localStorage.getItem(NOKKEL) || "{}") || {}; } catch (e) {}
+  /* Rydd bort bøker som ikke lenger selges her */
+  for (const id in kurv) { const b = BOKER.find(x => x.id === id); if (!b || !iButikk(b) || !(kurv[id] > 0)) delete kurv[id]; }
+  const lagre = () => { try { localStorage.setItem(NOKKEL, JSON.stringify(kurv)); } catch (e) {} };
+  const totaltAntall = () => Object.values(kurv).reduce((a, n) => a + n, 0);
+  const fraktFor = n => B.frakt.find(f => n <= f[0]);
+
+  function oppdaterKnapp(dunk){
+    const n = totaltAntall();
+    knapp.hidden = n === 0;
+    antEl.textContent = n;
+    knapp.setAttribute("aria-label", `Handlekurv, ${n} ${n === 1 ? "bok" : "bøker"}`);
+    if (dunk) { knapp.classList.add("dunk"); setTimeout(() => knapp.classList.remove("dunk"), 220); }
+  }
+
+  function tegn(melding){
+    const ider = Object.keys(kurv);
+    const n = totaltAntall();
+    const sum = n * B.prisKr;
+    const f = fraktFor(n);
+    inner.innerHTML = `
+      <button class="lys-close" type="button" aria-label="Lukk" data-kurv-lukk>×</button>
+      <h2>Handlekurv</h2>
+      ${!ider.length ? `<p class="kurv-tom">Kurven er tom. Bøkene står under <a href="#boker" data-kurv-lukk>Bøkene</a>.</p>` : `
+      <ul class="kurv-linjer">${ider.map(id => {
+        const b = BOKER.find(x => x.id === id);
+        return `<li class="kurv-linje">
+          ${b.omslag ? `<img src="${esc(b.omslag)}" alt="" loading="lazy">` : `<span></span>`}
+          <div><div class="t">${esc(fullTitle(b))}</div><div class="s">${kr(B.prisKr)} per stk.</div>
+            <button class="fjern" type="button" data-fjern="${esc(id)}">Fjern</button></div>
+          <div class="antall" role="group" aria-label="Antall av ${esc(b.tittel)}">
+            <button type="button" data-minus="${esc(id)}" aria-label="Én færre"${kurv[id] <= 1 ? " disabled" : ""}>−</button>
+            <output aria-live="polite">${kurv[id]}</output>
+            <button type="button" data-pluss="${esc(id)}" aria-label="Én til"${n >= MAKS ? " disabled" : ""}>+</button>
+          </div>
+        </li>`; }).join("")}</ul>
+      <div class="kurv-sum">
+        <span>${n} ${n === 1 ? "bok" : "bøker"}</span><span>${kr(sum)}</span>
+        <span>Frakt${f ? ` <span class="dim">(${esc(f[2])}, Posten)</span>` : ""}</span><span>${f ? kr(f[1]) : "–"}</span>
+        <span class="tot">Å betale</span><span class="tot">${f ? kr(sum + f[1]) : "–"}</span>
+      </div>
+      ${n >= MAKS ? `<p class="small">Vil du ha flere enn ${MAKS} bøker, send en e-post til ${esc(epost())}, så ordner vi frakten.</p>` : ""}
+      <p class="small">Bøker har ikke moms. Du betaler med kort eller Vipps hos Stripe. Bøkene sendes fra Leira innen tre virkedager. <a href="#vilkar" data-kurv-lukk>Kjøpsvilkår</a>.</p>
+      <div class="kurv-handling">
+        <button class="btn primary" type="button" data-kasse>Til kassen</button>
+        <button class="btn" type="button" data-kurv-lukk>Handle mer</button>
+      </div>`}
+      <p class="status${melding?.cls ? " " + melding.cls : ""}" aria-live="polite">${melding ? esc(melding.tekst) : ""}</p>`;
+  }
+
+  function apne(melding){ tegn(melding); if (!dlg.open) dlg.showModal(); }
+
+  function legg(id){
+    if (totaltAntall() >= MAKS) { apne(); return; }
+    kurv[id] = (kurv[id] || 0) + 1; lagre(); oppdaterKnapp(true);
+    document.querySelectorAll(`[data-kurv="${CSS.escape(id)}"]`).forEach(k => {
+      k.textContent = "Lagt i kurven ✓"; k.classList.add("lagt");
+      setTimeout(() => { k.textContent = "Legg i handlekurv"; k.classList.remove("lagt"); }, 1800);
+    });
+  }
+
+  async function tilKassen(knappEl){
+    const linjer = Object.entries(kurv).map(([id, antall]) => ({ id, antall }));
+    if (!linjer.length) return;
+    knappEl.disabled = true;
+    if (I_UTKAST || !FORLAG.pameldingUrl) {
+      tegn({ tekst: "Dette er forhåndsvisningen, så du sendes ikke til betaling her. På valdresbok.no går du nå videre til Stripes kasse, der du fyller inn adresse og betaler med kort eller Vipps.", cls: "ok" });
+      return;
+    }
+    tegn({ tekst: "Åpner kassen …" });
+    try {
+      const svar = await fetch(FORLAG.pameldingUrl, { method: "POST",
+        body: new URLSearchParams({ type: "kasse", kurv: JSON.stringify(linjer) }) });
+      const data = await svar.json();
+      if (!data.url || !/^https:\/\/checkout\.stripe\.com\//.test(data.url)) throw new Error(data.feil || "ingen adresse");
+      location.href = data.url;
+    } catch (e) {
+      tegn({ tekst: "Kassen svarer ikke akkurat nå. Prøv igjen om litt, eller send bestillingen på e-post til " + epost() + ".", cls: "err" });
+    }
+  }
+
+  document.addEventListener("click", e => {
+    const t = e.target;
+    const legge = t.closest("[data-kurv]"); if (legge) { legg(legge.dataset.kurv); return; }
+    if (t.closest("#kurv-knapp")) { apne(); return; }
+    if (!dlg.contains(t)) return;
+    if (t === dlg || t.closest("[data-kurv-lukk]")) { dlg.close(); return; }
+    const pl = t.closest("[data-pluss]"), mi = t.closest("[data-minus]"), fj = t.closest("[data-fjern]");
+    if (pl && totaltAntall() < MAKS) kurv[pl.dataset.pluss]++;
+    else if (mi && kurv[mi.dataset.minus] > 1) kurv[mi.dataset.minus]--;
+    else if (fj) delete kurv[fj.dataset.fjern];
+    else if (t.closest("[data-kasse]")) { tilKassen(t.closest("[data-kasse]")); return; }
+    else return;
+    lagre(); oppdaterKnapp(); tegn();
+  });
+
+  /* Tilbake fra Stripe */
+  const q = new URLSearchParams(location.search);
+  const kjopt = q.get("kjopt"), avbrutt = q.has("avbrutt");
+  if (kjopt || avbrutt) {
+    q.delete("kjopt"); q.delete("avbrutt");
+    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+  }
+  if (kjopt && /^cs_(test|live)_[A-Za-z0-9]+$/.test(kjopt)) {
+    kurv = {}; lagre();
+    if (FORLAG.pameldingUrl && navigator.sendBeacon) navigator.sendBeacon(FORLAG.pameldingUrl, new URLSearchParams({ type: "kjopt", session: kjopt }));
+    oppdaterKnapp();
+    inner.innerHTML = `
+      <button class="lys-close" type="button" aria-label="Lukk" data-kurv-lukk>×</button>
+      <h2>Takk for bestillingen</h2>
+      <p>Betalingen er på plass, og kvitteringen er på vei til e-posten din. Bøkene pakkes i Leira og sendes med Posten innen tre virkedager.</p>
+      <p class="small">Spørsmål om bestillingen går til ${esc(epost())}.</p>
+      <div class="kurv-handling"><button class="btn primary" type="button" data-kurv-lukk>Tilbake til bøkene</button></div>`;
+    dlg.showModal();
+  } else {
+    oppdaterKnapp();
+    if (avbrutt && totaltAntall()) apne();   /* angret i kassen: vis kurven igjen */
+  }
+})();
 
 /* Besøksteller: sender ett signal per sidevisning til Apps Script, som teller opp per dag i fanen «Besøk»
    og skriver én rad per besøk i fanen «Besøkslogg»: hvilken side, hvor leseren kom fra, mobil/PC,
