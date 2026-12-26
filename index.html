@@ -738,8 +738,11 @@ const EBOK_BUTIKKER = [
 function ebokHTML(b){
   if (!b.isbnE) return "";
   const nr = b.isbnE.replace(/-/g, "");
+  /* Ark: e-boka har samme adresse som papirboka, bare med e-bokas ISBN på slutten (sjekket av Erik for Hytteforeningen) */
+  const papirNr = (b.isbn || "").replace(/-/g, "");
+  const arkEbok = b.lenker?.ark && papirNr && b.lenker.ark.endsWith(papirNr) ? b.lenker.ark.slice(0, -papirNr.length) + nr : null;
   const lenker = EBOK_BUTIKKER.map(([k, navn, sok]) => {
-    const url = (b.ebok && b.ebok[k]) || (sok && sok(nr));
+    const url = (b.ebok && b.ebok[k]) || (k === "ark" && arkEbok) || (sok && sok(nr));
     return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${navn}</a>` : "";
   }).join("");
   return `<details class="ebok"><summary class="btn primary">E-bok</summary><div class="ebok-meny"><span class="lbl">Kjøp e-boka hos:</span>${lenker}</div></details>`;
