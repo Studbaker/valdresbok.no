@@ -730,19 +730,22 @@ function buyHTML(b){
 const EBOK_BUTIKKER = [
   ["ark",    "Ark",           i => `https://www.ark.no/search?text=${i}`],
   ["norli",  "Norli",         null],
+  /* Erik 26. des 2026: bøkene finnes foreløpig bare hos Ark og Norli. Ta bort // når de dukker opp her:
   ["apple",  "Apple Books",   i => `https://books.apple.com/no/search?term=${i}`],
   ["google", "Google Play",   i => `https://play.google.com/store/search?q=${i}&c=books`],
   ["kobo",   "Kobo",          i => `https://www.kobo.com/no/nb/search?query=${i}`],
   ["kindle", "Kindle",        i => `https://www.amazon.com/s?k=${i}&i=digital-text`],
+  */
 ];
 function ebokHTML(b){
   if (!b.isbnE) return "";
   const nr = b.isbnE.replace(/-/g, "");
   /* Ark: e-boka har samme adresse som papirboka, bare med e-bokas ISBN på slutten (sjekket av Erik for Hytteforeningen) */
   const papirNr = (b.isbn || "").replace(/-/g, "");
-  const arkEbok = b.lenker?.ark && papirNr && b.lenker.ark.endsWith(papirNr) ? b.lenker.ark.slice(0, -papirNr.length) + nr : null;
+  const somEbok = u => u && papirNr && u.endsWith(papirNr) ? u.slice(0, -papirNr.length) + nr : null;
+  const avledet = { ark: somEbok(b.lenker?.ark), norli: somEbok(b.lenker?.norli) };   /* Norli: samme mønster, antatt */
   const lenker = EBOK_BUTIKKER.map(([k, navn, sok]) => {
-    const url = (b.ebok && b.ebok[k]) || (k === "ark" && arkEbok) || (sok && sok(nr));
+    const url = (b.ebok && b.ebok[k]) || avledet[k] || (sok && sok(nr));
     return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${navn}</a>` : "";
   }).join("");
   return `<details class="ebok"><summary class="btn primary">E-bok</summary><div class="ebok-meny"><span class="lbl">Kjøp e-boka hos:</span>${lenker}</div></details>`;
