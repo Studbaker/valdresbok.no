@@ -220,6 +220,16 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .lys-inner.ae{background:var(--polar)}
 @media (max-width:720px){ .panel{padding:22px 16px} }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* E-bok: knapp som folder ut en liste over butikker */
+.ebok{display:contents}
+.ebok > summary{list-style:none;cursor:pointer}
+.ebok > summary::-webkit-details-marker{display:none}
+.ebok > summary::after{content:" ▾";font-size:.8em}
+.ebok[open] > summary::after{content:" ▴"}
+.ebok-meny{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.ebok-meny .lbl{font-size:.85rem;color:var(--cream-dim);margin-right:4px}
+.ebok-meny a{font-size:.85rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--cream)}
+.ebok-meny a:hover,.ebok-meny a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
 /* Nettbutikk: handlekurv-knapp nederst i hjørnet, kurven i et eget vindu */
 .kurv-knapp{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:8px;font:600 .95rem var(--body);padding:12px 18px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .2s}
 .kurv-knapp:hover,.kurv-knapp:focus-visible{background:#f2c35a;outline:none}
@@ -438,7 +448,8 @@ dialog#kurv::backdrop{background:rgba(4,10,26,.88);backdrop-filter:blur(3px)}
    Lenker som er null vises ikke.
    serie: id fra SERIER. Bøker uten serie hører til «Folk som ikke gir seg».
    nr: bokens nummer i serien, vises over tittelen (brukes i Kai Tofte).
-   isbn: papirbok, isbnE: e-bok (vises når den er satt).
+   isbn: papirbok, isbnE: e-bok (vises når den er satt, og gir knappen «E-bok»).
+   ebok: { ark, norli, apple, google, kobo, kindle } – direkte lenker til e-boka; mangler en, brukes søk på isbnE.
    ===================================================================== */
 const FORLAG = {
   navn: "Valdresbok.no",
@@ -709,7 +720,26 @@ const SHOPS = [["bod","BoD"],["ark","Ark"],["norli","Norli"],["adlibris","Adlibr
 /* Alle kjøpsknapper er gule */
 function buyHTML(b){
   return kurvKnappHTML(b) + SHOPS.filter(([k]) => b.lenker && b.lenker[k]).map(([k,label],i) =>
-    `<a class="btn primary" href="${esc(b.lenker[k])}" target="_blank" rel="noopener">${label}</a>`).join("");
+    `<a class="btn primary" href="${esc(b.lenker[k])}" target="_blank" rel="noopener">${label}</a>`).join("") + ebokHTML(b);
+}
+/* E-bok: vises når boka har isbnE. Lenkene går til bokas side der vi har den (b.ebok.<butikk>),
+   ellers til et søk på e-bokas ISBN i butikken. Norli har ikke et søk som virker, så Norli vises bare med egen lenke. */
+const EBOK_BUTIKKER = [
+  ["ark",    "Ark",           i => `https://www.ark.no/search?text=${i}`],
+  ["norli",  "Norli",         null],
+  ["apple",  "Apple Books",   i => `https://books.apple.com/no/search?term=${i}`],
+  ["google", "Google Play",   i => `https://play.google.com/store/search?q=${i}&c=books`],
+  ["kobo",   "Kobo",          i => `https://www.kobo.com/no/nb/search?query=${i}`],
+  ["kindle", "Kindle",        i => `https://www.amazon.com/s?k=${i}&i=digital-text`],
+];
+function ebokHTML(b){
+  if (!b.isbnE) return "";
+  const nr = b.isbnE.replace(/-/g, "");
+  const lenker = EBOK_BUTIKKER.map(([k, navn, sok]) => {
+    const url = (b.ebok && b.ebok[k]) || (sok && sok(nr));
+    return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${navn}</a>` : "";
+  }).join("");
+  return `<details class="ebok"><summary class="btn primary">E-bok</summary><div class="ebok-meny"><span class="lbl">Kjøp e-boka hos:</span>${lenker}</div></details>`;
 }
 
 /* ISBN: papir og e-bok */
