@@ -894,7 +894,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
         <span class="tot">Å betale</span><span class="tot">${f ? kr(sum + f[2]) : "–"}</span>
       </div>
       ${n >= MAKS ? `<p class="small">Vil du ha flere enn ${MAKS} bøker, send en e-post til ${esc(epost())}, så ordner vi frakten.</p>` : ""}
-      <p class="small">Bøker har ikke moms. Du betaler med kort eller Vipps hos Stripe. Bøkene sendes fra Leira innen tre virkedager. <a href="#vilkar" data-kurv-lukk>Kjøpsvilkår</a>.</p>
+      <p class="small">Du betaler med kort eller Vipps hos Stripe. Bøkene sendes fra Leira innen tre virkedager. <a href="#vilkar" data-kurv-lukk>Kjøpsvilkår</a>.</p>
       <div class="signup"><label class="check"><input type="checkbox" data-nyheter${nyheter ? " checked" : ""}> Gi meg beskjed på e-post når nye bøker fra Valdresbok.no kommer</label>
         <p class="privacy">Frivillig. Bare lanseringer, ikke nyhetsbrev. Du kan melde deg av når som helst. <a href="#personvern" data-kurv-lukk>Les om personvern</a>.</p></div>
       <div class="kurv-handling">
